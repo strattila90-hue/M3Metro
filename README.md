@@ -27,6 +27,8 @@ A 2D side-view train driving simulator: take a Budapest 81-717 metro set (and a 
 - **Mainline railway:** nine surface routes around Lake Balaton, Budapest–Győr and Budapest–Székesfehérvár, plus freight runs (passenger and freight trains, five of the routes are long ones).
 - **Vehicles:** 81-717 metro, Bzmot railcar, M41 "Csörgő", V43 electric loco, M44, steam locomotives, with adjustable consist length. Heavier trains accelerate and brake more slowly.
 - **Procedurally drawn graphics:** bogies, couplers, lamps, rotating and blurring wheels, no image files for vehicles.
+- **Running gear and suspension:** wheels roll on the railhead, bogies vibrate over rail joints, car bodies bounce and pitch on their springs (squat when accelerating, dive when braking), coupler slack runs in and out along the train, and the V43's raised pantograph follows the contact wire.
+- **Fast rendering on phones:** static scenery is drawn once into cached tiles and only blitted each frame; resolution steps down automatically if frames are late.
 - **Driving model:** lever notches, doors, horn, EVM speed supervision, wheel spin and wheel lock under emergency braking, a timetable to keep and a score for stopping accuracy.
 - **Living world:** the scenery follows the real time of day and season (dawn, dusk, night, snow), with signals, level crossings with traffic and incidents (call 112), animals, villages and clouds.
 - **Sound:** synthesized diesel and traction sounds, air brake, horns, station chimes and a voice announcer (retro or normal).
