@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths-ignore:
       - '**.md'
+      - 'tests/**'
+      - '.github/workflows/test.yml'
   workflow_dispatch:
 
 permissions:

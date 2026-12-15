@@ -1,0 +1,29 @@
+# Füstteszt minden feltöltésnél és pull requestnél: betölt-e a játék, felépül-e minden útvonal, elindul-e egy menet.
+name: Tesztek
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Playwright + Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Füstteszt
+        run: node tests/smoke.js
+      - name: Képek feltöltése hiba esetén
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-kepek
+          path: tests/out/

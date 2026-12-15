@@ -69,6 +69,16 @@ Főmenü → **Idővonal 1939–1945**: az idővonalon szabadon lehet ugrani az 
 2. Vercel: New Project → a repó kiválasztása → Framework: Other → Deploy. (Vagy GitHub Pages.)
 3. Nyisd meg a kapott https címet a telefonon.
 
+## Teszt
+Füstteszt (Playwright + Chromium, kb. 30 mp): betölt-e a játék, felépül-e mind a 18 útvonal valós és rövidített hosszal, megnyílik-e a járműnézegető és az idővonal, elindul-e egy metrómenet (ajtózárás, kar fel, a szerelvény halad, nincs NaN), működik-e a szünet, és telefonos fekvő nézetben sincs-e JS-hiba vagy túllógás.
+
+```bash
+npm install --no-save playwright && npx playwright install chromium   # egyszer
+node tests/smoke.js    # elvárt: HIBÁK 0 (képek: tests/out/)
+```
+
+A GitHub Actions (`.github/workflows/test.yml`) minden feltöltésnél lefuttatja.
+
 ## Telepítés
 - **Android (Chrome):** menü ⋮ → *Alkalmazás telepítése* / *Hozzáadás a kezdőképernyőhöz*.
 - **iPhone (Safari):** Megosztás → *Főképernyőhöz adás*.

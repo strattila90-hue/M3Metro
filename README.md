@@ -54,6 +54,17 @@ python3 -m http.server 8000
 
 Controls: `↑`/`↓` or `0`–`4` for the lever, `Space` for the doors, `H` for the horn, `R` to reverse direction, `P`/`Esc` for the pause menu (touch buttons on mobile).
 
+## Tests
+
+A browser smoke test (Playwright + Chromium, about 30 s) loads the game, builds all 18 routes, opens the vehicle viewer and the timeline, drives a metro run and checks pause and a phone-sized landscape view:
+
+```bash
+npm install --no-save playwright && npx playwright install chromium   # once
+node tests/smoke.js    # expected: HIBÁK 0 (screenshots in tests/out/)
+```
+
+It runs on every push in GitHub Actions (`.github/workflows/test.yml`).
+
 ## Tech
 
 Vanilla JavaScript and HTML5 canvas in a single `index.html`, Web Audio / speech synthesis for sound, PWA (manifest + service worker). The Android app is a WebView wrapper built with GitHub Actions (`android/`, `.github/workflows/apk.yml`).
