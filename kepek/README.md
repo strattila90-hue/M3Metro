@@ -26,6 +26,8 @@ A kerekeket a játék a képből vágja ki és forgatja (`photoWheels`, `drawPho
 - csak az alsó félgyűrű (a sugár 40–97%-a) forog, a felső rész (keret, rugók) áll;
 - nagy sebességnél elmosott változat jelenik meg (16 elforgatott másolat, egyenként 1/6 átlátszósággal).
 
+A mozdonyok és motorkocsik homlokfényei a képen látható lámpáknál világítanak (`HEAD` a `tools/kepek.py`-ban: távolság a jármű elejétől és magasság, méterben).
+
 A metró és a személykocsik ablaka félig átlátszó (alfa ≤ 70), mögötte a játék rajzolja a kivilágított utasteret és az utasokat.
 
 | kulcs | forráskép | tükrözve | hossz × magasság (m) | kép (px) | kerekek | méret |

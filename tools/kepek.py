@@ -56,6 +56,12 @@ VEH = {
   'br52': ('33_DR_52_Kriegslok.png', 0, 13.4, None, dict(w=[(372, 396, 70), (532, 396, 70), (692, 396, 70), (852, 396, 70), (1010, 396, 70), (1258, 425, 44)], drive=1, exh=(1105, 30))),
   'br52_t': ('34_DR_52_kadas_szerkocsi.png', 1, 9, None, dict(w=[(244, 524, 62), (488, 524, 62), (788, 524, 62), (1034, 524, 62)])),
 }
+# a homlokfények helye: [távolság a jármű elejétől, magasság a sín felett] méterben (az első adja a fénycsóvát)
+HEAD = {
+  'm41': [(.36, 2.29), (.36, 1.91)], 'm44': [(.41, 1.64)], 'v43': [(.78, 4.1), (.55, 1.64)],
+  'bzmot': [(.67, 3.6), (.56, 1.87)], 'btx': [(.57, 3.62), (.53, 1.78)],
+  'eu': [(.96, 3.8), (.64, 1.62)], 'm424': [(1.68, 4.59), (.70, 1.87)], 'br52': [(1.48, 3.6), (.69, 1.62)],
+}
 # a "Tyepluska" képe mindkét tyepluska-kocsié
 ALIAS = {'tep2': 'tep'}
 
@@ -188,6 +194,8 @@ def vehicle(k, srcdir):
         o['tail'] = [r(H - y * sy) for y in m['tail']]
     if m.get('drive'):
         o['dr'] = r(m['w'][0][2] * sx)
+    if k in HEAD:
+        o['head'] = [list(h) for h in HEAD[k]]
     return o
 
 def main():
