@@ -87,7 +87,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--display);overflow:h
 #toasts{position:absolute;left:50%;top:56px;transform:translateX(-50%);display:flex;flex-direction:column;gap:5px;align-items:center;pointer-events:none;width:min(70%,520px)}
 .toast{background:rgba(12,15,14,.88);border:1px solid var(--line);border-left:3px solid var(--amber);padding:4px 9px;border-radius:4px;font-size:14px;text-align:center;transition:opacity .4s}
 .toast.good{border-left-color:var(--green)}.toast.bad{border-left-color:var(--red)}.toast.ann{border-left-color:var(--m3);font-style:italic}
-#lever{position:absolute;right:16px;top:56px;bottom:56px;width:56px;display:flex;flex-direction:column-reverse;gap:3px;padding:4px}
+#lever{position:absolute;right:16px;top:56px;bottom:76px;width:56px;display:flex;flex-direction:column-reverse;gap:3px;padding:4px}
 #lever button{flex:1;min-height:0;border:1px solid #2c3632;border-radius:4px;background:rgba(18,23,21,.9);color:var(--dim);font-family:var(--display);font-size:16px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:1px}
 @media (max-height:600px){#lever button small{display:none}#lever button{font-size:15px}}
 @container app (max-height:600px){#lever button small{display:none}#lever button{font-size:15px}}
@@ -97,13 +97,27 @@ body{background:var(--bg);color:var(--ink);font-family:var(--display);overflow:h
 #lever button.act.x{background:var(--green);border-color:var(--green)}
 #lever button.act.t{background:var(--amber);border-color:var(--amber)}
 #lever button.act.vb{background:var(--red);border-color:var(--red)}
-#bar{position:absolute;left:16px;right:16px;bottom:6px;height:42px;display:flex;gap:5px;align-items:center}
-#prog{position:relative;flex:1;min-width:70px;height:40px}
-#prog .track{position:absolute;left:8px;right:8px;top:14px;height:2px;background:var(--m3);opacity:.7}
-#prog .dot{position:absolute;top:11px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--bg);border:2px solid var(--m3);box-sizing:border-box}
+#bar{position:absolute;left:16px;right:16px;bottom:6px;height:60px;display:flex;gap:6px;align-items:center}
+/* vezérlőgombok: vasúti zománctábla – színes lap, fehér belső szegély, ikon és rövid felirat */
+#bar .b{height:60px;min-width:66px;padding:0 10px;border:1px solid #050706;border-radius:8px;background:#26302c;color:#f4f1e6;
+  box-shadow:inset 0 0 0 2px rgba(244,241,230,.78),inset 0 -6px 10px rgba(0,0,0,.28),0 3px 0 #050706;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1}
+#bar .b svg{width:26px;height:26px}
+#bar .b:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px rgba(244,241,230,.78),inset 0 -3px 8px rgba(0,0,0,.3),0 1px 0 #050706}
+#bar .b.door{min-width:118px;background:#0f3a78}#bar .b.door.open{background:#a3261c}
+#bar .b.horn{background:#e7b21c;color:#16130a;box-shadow:inset 0 0 0 2px rgba(22,19,10,.8),inset 0 -6px 10px rgba(0,0,0,.18),0 3px 0 #050706}
+#bar .b.dir{flex-direction:column;gap:2px;background:#1d6b3f;color:#f4f1e6;border-color:#050706}#bar .b.dir span{font-family:var(--display);font-size:13px}
+#bar .b.dir.rev{background:#b8741a;color:#16130a}
+#bar .b.sos{background:#b3201a;color:#fff}#bar .b.sos b{font-family:var(--mono);font-size:21px;font-weight:700;letter-spacing:0}#bar .b.sos span{font-size:10px}
+#bar .b.zm{min-width:54px;padding:0 6px}#bar .b.zm svg{width:30px;height:30px}
+#bar .b.quit{background:#3a1512;color:#ffd9d3}
+@media (max-width:900px){#bar .b{min-width:58px;padding:0 6px;font-size:12px}#bar .b.door{min-width:100px}#bar .b.zm{min-width:48px}}
+#prog{position:relative;flex:1;min-width:70px;height:60px}
+#prog .track{position:absolute;left:8px;right:8px;top:24px;height:2px;background:var(--m3);opacity:.7}
+#prog .dot{position:absolute;top:21px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--bg);border:2px solid var(--m3);box-sizing:border-box}
 #prog .dot.done{background:currentColor}
-#prog .nm{position:absolute;top:22px;font-size:10px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#prog .trn{position:absolute;top:8px;width:10px;height:14px;margin-left:-5px;background:var(--amber);border-radius:2px;box-shadow:0 0 8px rgba(243,170,60,.6)}
+#prog .nm{position:absolute;top:34px;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#prog .trn{position:absolute;top:18px;width:10px;height:14px;margin-left:-5px;background:var(--amber);border-radius:2px;box-shadow:0 0 8px rgba(243,170,60,.6)}
 .b{height:40px;min-width:44px;padding:0 9px;border:1px solid var(--line);border-radius:5px;background:var(--glass2);color:var(--ink);font-family:var(--display);font-size:14px;font-weight:600;cursor:pointer;flex:none}
 .b.door{min-width:104px;background:#16304f;border-color:#2a5c94;font-size:15px}
 .b.door.open{background:#5a2018;border-color:#a3322a}
@@ -240,15 +254,15 @@ html.wiz-open #app{visibility:hidden}
   <div id="lever" class="glass"></div>
   <div id="bar">
     <div id="prog" class="glass"></div>
-    <button id="bDoor" class="b door">Ajtók nyitása</button>
-    <button id="bHorn" class="b">Kürt</button>
-    <button id="bDir" class="b dir" aria-label="Irányváltó: előre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5.5 18.5 12 12 18.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="dirL">E</span></button>
-    <button id="b112" class="b sos" aria-label="112 segélyhívás">112</button>
-    <button id="bCam" class="b">Menet</button>
-    <button id="bZout" class="b" aria-label="Kicsinyítés">−</button>
-    <button id="bZin" class="b" aria-label="Nagyítás">+</button>
-    <button id="bMenu" class="b">Menü</button>
-    <button id="bQuit" class="b quit">Kilépés</button>
+    <button id="bDoor" class="b door"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v17H4zM12 4v17M9 12H6.5M15 12h2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="doorL">Ajtó nyit</span></button>
+    <button id="bHorn" class="b horn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l9 5V5L6 10zM18.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kürt</span></button>
+    <button id="bDir" class="b dir" aria-label="Irányváltó: előre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5.5 18.5 12 12 18.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="dirL">Előre</span></button>
+    <button id="b112" class="b sos" aria-label="112 segélyhívás"><b>112</b><span>Segély</span></button>
+    <button id="bCam" class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="camL">Menet</span></button>
+    <button id="bZout" class="b zm" aria-label="Kicsinyítés"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 10.5h6M15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="bZin" class="b zm" aria-label="Nagyítás"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 10.5h6M10.5 7.5v6M15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="bMenu" class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Menü</span></button>
+    <button id="bQuit" class="b quit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v16h-6M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kilépés</span></button>
   </div>
   <div id="ov"></div>
 </div>
@@ -256,7 +270,7 @@ html.wiz-open #app{visibility:hidden}
 
 <script>
 // fotószerű képek (kepek/*.webp) mért adatai: tools/kepek.py írja be
-const PHOTO=/*kepek*/{"metro":{"src":"kepek/metro.webp","L":19.6,"H":4.039,"w":[[2.331,3.483,0.45],[4.476,3.483,0.45],[15.097,3.483,0.45],[17.269,3.483,0.45]],"doors":[[2.94,1.417],[7.469,1.417],[11.998,1.417],[16.541,1.417]],"dT":0.689,"dB":2.781,"wins":[[0.848,1.43],[2.318,2.781],[3.072,3.549],[4.41,5.999],[6.847,7.31],[7.602,8.078],[8.952,10.542],[11.389,11.853],[12.144,12.621],[13.482,15.071],[15.932,16.395],[16.686,17.163],[18.077,18.673]],"wT":0.728,"wB":1.669,"tail":[1.324,3.708]},"bhv":{"src":"kepek/bhv.webp","L":24.5,"H":4.35,"w":[[3.001,3.852,0.54],[5.902,3.852,0.54],[18.615,3.852,0.54],[21.515,3.852,0.54]],"doors":[[1.315,1.012],[23.151,0.961]],"dT":0.995,"dB":3.125,"wins":[[1.062,1.602],[2.327,3.17],[3.71,5.058],[5.682,7.031],[7.638,8.987],[9.611,10.96],[11.584,12.933],[13.54,14.889],[15.496,16.845],[17.469,18.818],[19.425,20.774],[21.33,22.139],[22.898,23.438]],"wT":1.123,"wB":2.016},"bzmot":{"src":"kepek/bzmot.webp","L":14,"H":4.047,"w":[[3.253,3.485,0.542],[10.708,3.485,0.542]],"doors":[[2.082,0.91],[11.909,0.871]],"dT":0.658,"dB":2.905,"wins":[[1.82,2.324],[2.808,4.047],[4.231,5.47],[5.654,6.893],[7.077,8.317],[8.501,9.74],[9.934,11.173],[11.667,12.17]],"wT":0.833,"wB":1.743,"board":[6.555,2.372,0.871,0.261],"exh":[3.292,3.97]},"btx":{"src":"kepek/btx.webp","L":14,"H":3.975,"w":[[3.241,3.435,0.486],[10.748,3.435,0.486]],"doors":[[1.955,0.886],[12.056,0.886]],"dT":0.67,"dB":3.132,"wins":[[1.674,2.182],[2.647,3.943],[4.137,5.412],[5.617,6.914],[7.097,8.383],[8.577,9.873],[10.057,11.353],[11.829,12.315]],"wT":0.864,"wB":1.793},"v43":{"src":"kepek/v43.webp","L":15.7,"H":6.467,"w":[[2.152,5.897,0.538],[4.627,5.897,0.538],[11.03,5.897,0.538],[13.451,5.897,0.538]]},"m41":{"src":"kepek/m41.webp","L":15.5,"H":4.797,"w":[[2.339,4.144,0.609],[4.786,4.144,0.609],[10.681,4.144,0.609],[13.161,4.144,0.609]],"exh":[8.919,4.775]},"m44":{"src":"kepek/m44.webp","L":11.3,"H":4.174,"w":[[1.747,3.615,0.533],[3.895,3.615,0.533],[7.362,3.615,0.533],[9.431,3.615,0.533]],"exh":[3.275,3.694]},"eas1":{"src":"kepek/eas1.webp","L":14,"H":4.102,"w":[[1.585,3.547,0.515],[3.507,3.547,0.515],[10.463,3.547,0.515],[12.385,3.547,0.515]]},"eas2":{"src":"kepek/eas2.webp","L":14,"H":3.714,"w":[[1.655,3.172,0.493],[3.527,3.172,0.493],[10.463,3.172,0.493],[12.355,3.172,0.493]]},"zaes1":{"src":"kepek/zaes1.webp","L":12.6,"H":4.904,"w":[[1.774,4.348,0.522],[3.965,4.348,0.522],[8.626,4.348,0.522],[10.817,4.348,0.522]]},"zaes2":{"src":"kepek/zaes2.webp","L":12.6,"H":5.057,"w":[[1.814,4.464,0.541],[4.046,4.464,0.541],[8.545,4.464,0.541],[10.795,4.464,0.541]]},"gbs1":{"src":"kepek/gbs1.webp","L":14,"H":4.547,"w":[[3.226,3.964,0.534],[10.765,3.964,0.534]]},"eu":{"src":"kepek/eu.webp","L":11.6,"H":4.672,"w":[[3.045,4.034,0.598],[4.401,4.034,0.598],[5.74,4.034,0.598],[7.119,4.034,0.598],[8.483,4.034,0.598]],"exh":[9.328,4.632],"dr":0.598},"eu_t":{"src":"kepek/eu_t.webp","L":8.4,"H":3.713,"w":[[1.48,3.213,0.44],[3.173,3.213,0.44],[5.133,3.213,0.44],[6.853,3.213,0.44]]},"tep":{"src":"kepek/tep.webp","L":7.6,"H":3.452,"w":[[1.767,3.016,0.395],[5.821,3.016,0.395]]},"sovo":{"src":"kepek/sovo.webp","L":7.4,"H":2.528,"w":[[1.86,2.075,0.411],[5.522,2.075,0.411]]},"m424":{"src":"kepek/m424.webp","L":13.6,"H":4.954,"w":[[2.42,4.1,0.778],[4.204,4.1,0.778],[5.979,4.1,0.778],[7.782,4.1,0.778],[9.377,4.404,0.531],[11.73,4.404,0.531]],"exh":[10.535,4.812],"dr":0.778},"m424_t":{"src":"kepek/m424_t.webp","L":8.8,"H":4.303,"w":[[1.566,3.771,0.488],[3.304,3.771,0.488],[5.244,3.771,0.488],[6.983,3.771,0.488]]},"mavg":{"src":"kepek/mavg.webp","L":8.6,"H":3.701,"w":[[2.03,3.228,0.426],[6.557,3.228,0.426]]},"mavo":{"src":"kepek/mavo.webp","L":8.4,"H":2.865,"w":[[2.244,2.404,0.427],[6.13,2.404,0.427]]},"br52":{"src":"kepek/br52.webp","L":13.4,"H":4.401,"w":[[3.483,3.708,0.655],[4.982,3.708,0.655],[6.48,3.708,0.655],[7.978,3.708,0.655],[9.458,3.708,0.655],[11.78,3.98,0.412]],"exh":[10.347,4.12],"dr":0.655},"br52_t":{"src":"kepek/br52_t.webp","L":9,"H":4.189,"w":[[1.726,3.708,0.439],[3.453,3.708,0.439],[5.575,3.708,0.439],[7.316,3.708,0.439]]},"tep2":{"src":"kepek/tep.webp","L":7.6,"H":3.452,"w":[[1.767,3.016,0.395],[5.821,3.016,0.395]]}}/*/kepek*/;
+const PHOTO=/*kepek*/{"metro":{"src":"kepek/metro.webp","L":19.6,"H":4.039,"w":[[2.331,3.483,0.45],[4.476,3.483,0.45],[15.097,3.483,0.45],[17.269,3.483,0.45]],"doors":[[2.94,1.417],[7.469,1.417],[11.998,1.417],[16.541,1.417]],"dT":0.689,"dB":2.781,"wins":[[0.848,1.43],[2.318,2.781],[3.072,3.549],[4.41,5.999],[6.847,7.31],[7.602,8.078],[8.952,10.542],[11.389,11.853],[12.144,12.621],[13.482,15.071],[15.932,16.395],[16.686,17.163],[18.077,18.673]],"wT":0.728,"wB":1.669,"tail":[1.324,3.708]},"bhv":{"src":"kepek/bhv.webp","L":24.5,"H":4.35,"w":[[3.001,3.852,0.54],[5.902,3.852,0.54],[18.615,3.852,0.54],[21.515,3.852,0.54]],"doors":[[1.315,1.012],[23.151,0.961]],"dT":0.995,"dB":3.125,"wins":[[1.062,1.602],[2.327,3.17],[3.71,5.058],[5.682,7.031],[7.638,8.987],[9.611,10.96],[11.584,12.933],[13.54,14.889],[15.496,16.845],[17.469,18.818],[19.425,20.774],[21.33,22.139],[22.898,23.438]],"wT":1.123,"wB":2.016},"bzmot":{"src":"kepek/bzmot.webp","L":14,"H":4.047,"w":[[3.253,3.485,0.542],[10.708,3.485,0.542]],"doors":[[2.082,0.91],[11.909,0.871]],"dT":0.658,"dB":2.905,"wins":[[1.82,2.324],[2.808,4.047],[4.231,5.47],[5.654,6.893],[7.077,8.317],[8.501,9.74],[9.934,11.173],[11.667,12.17]],"wT":0.833,"wB":1.743,"board":[6.555,2.372,0.871,0.261],"exh":[3.292,3.97],"head":[[0.67,3.6],[0.56,1.87]]},"btx":{"src":"kepek/btx.webp","L":14,"H":3.975,"w":[[3.241,3.435,0.486],[10.748,3.435,0.486]],"doors":[[1.955,0.886],[12.056,0.886]],"dT":0.67,"dB":3.132,"wins":[[1.674,2.182],[2.647,3.943],[4.137,5.412],[5.617,6.914],[7.097,8.383],[8.577,9.873],[10.057,11.353],[11.829,12.315]],"wT":0.864,"wB":1.793,"head":[[0.57,3.62],[0.53,1.78]]},"v43":{"src":"kepek/v43.webp","L":15.7,"H":6.467,"w":[[2.152,5.897,0.538],[4.627,5.897,0.538],[11.03,5.897,0.538],[13.451,5.897,0.538]],"head":[[0.78,4.1],[0.55,1.64]]},"m41":{"src":"kepek/m41.webp","L":15.5,"H":4.797,"w":[[2.339,4.144,0.609],[4.786,4.144,0.609],[10.681,4.144,0.609],[13.161,4.144,0.609]],"exh":[8.919,4.775],"head":[[0.36,2.29],[0.36,1.91]]},"m44":{"src":"kepek/m44.webp","L":11.3,"H":4.174,"w":[[1.747,3.615,0.533],[3.895,3.615,0.533],[7.362,3.615,0.533],[9.431,3.615,0.533]],"exh":[3.275,3.694],"head":[[0.41,1.64]]},"eas1":{"src":"kepek/eas1.webp","L":14,"H":4.102,"w":[[1.585,3.547,0.515],[3.507,3.547,0.515],[10.463,3.547,0.515],[12.385,3.547,0.515]]},"eas2":{"src":"kepek/eas2.webp","L":14,"H":3.714,"w":[[1.655,3.172,0.493],[3.527,3.172,0.493],[10.463,3.172,0.493],[12.355,3.172,0.493]]},"zaes1":{"src":"kepek/zaes1.webp","L":12.6,"H":4.904,"w":[[1.774,4.348,0.522],[3.965,4.348,0.522],[8.626,4.348,0.522],[10.817,4.348,0.522]]},"zaes2":{"src":"kepek/zaes2.webp","L":12.6,"H":5.057,"w":[[1.814,4.464,0.541],[4.046,4.464,0.541],[8.545,4.464,0.541],[10.795,4.464,0.541]]},"gbs1":{"src":"kepek/gbs1.webp","L":14,"H":4.547,"w":[[3.226,3.964,0.534],[10.765,3.964,0.534]]},"eu":{"src":"kepek/eu.webp","L":11.6,"H":4.672,"w":[[3.045,4.034,0.598],[4.401,4.034,0.598],[5.74,4.034,0.598],[7.119,4.034,0.598],[8.483,4.034,0.598]],"exh":[9.328,4.632],"dr":0.598,"head":[[0.96,3.8],[0.64,1.62]]},"eu_t":{"src":"kepek/eu_t.webp","L":8.4,"H":3.713,"w":[[1.48,3.213,0.44],[3.173,3.213,0.44],[5.133,3.213,0.44],[6.853,3.213,0.44]]},"tep":{"src":"kepek/tep.webp","L":7.6,"H":3.452,"w":[[1.767,3.016,0.395],[5.821,3.016,0.395]]},"sovo":{"src":"kepek/sovo.webp","L":7.4,"H":2.528,"w":[[1.86,2.075,0.411],[5.522,2.075,0.411]]},"m424":{"src":"kepek/m424.webp","L":13.6,"H":4.954,"w":[[2.42,4.1,0.778],[4.204,4.1,0.778],[5.979,4.1,0.778],[7.782,4.1,0.778],[9.377,4.404,0.531],[11.73,4.404,0.531]],"exh":[10.535,4.812],"dr":0.778,"head":[[1.68,4.59],[0.7,1.87]]},"m424_t":{"src":"kepek/m424_t.webp","L":8.8,"H":4.303,"w":[[1.566,3.771,0.488],[3.304,3.771,0.488],[5.244,3.771,0.488],[6.983,3.771,0.488]]},"mavg":{"src":"kepek/mavg.webp","L":8.6,"H":3.701,"w":[[2.03,3.228,0.426],[6.557,3.228,0.426]]},"mavo":{"src":"kepek/mavo.webp","L":8.4,"H":2.865,"w":[[2.244,2.404,0.427],[6.13,2.404,0.427]]},"br52":{"src":"kepek/br52.webp","L":13.4,"H":4.401,"w":[[3.483,3.708,0.655],[4.982,3.708,0.655],[6.48,3.708,0.655],[7.978,3.708,0.655],[9.458,3.708,0.655],[11.78,3.98,0.412]],"exh":[10.347,4.12],"dr":0.655,"head":[[1.48,3.6],[0.69,1.62]]},"br52_t":{"src":"kepek/br52_t.webp","L":9,"H":4.189,"w":[[1.726,3.708,0.439],[3.453,3.708,0.439],[5.575,3.708,0.439],[7.316,3.708,0.439]]},"tep2":{"src":"kepek/tep.webp","L":7.6,"H":3.452,"w":[[1.767,3.016,0.395],[5.821,3.016,0.395]]}}/*/kepek*/;
 // épületek, táj, emberek, autók (kepek/*.webp), méretek a képen px-ben
 const FOTO=/*foto*/{"allomas":{"src":"kepek/allomas.webp","w":1100,"h":571,"wall":[43.3,1055.8,570.0],"wins":[[121.5,252.3,57.8,88.3],[276.1,252.3,57.8,88.3],[737.3,252.3,57.8,88.3],[121.5,419.6,57.8,87.5],[276.1,419.6,57.8,87.5],[737.3,419.6,57.8,87.5],[891.9,419.6,57.8,87.5],[429.0,374.6,59.5,32.3],[581.9,374.6,59.5,32.3]]},"teher":{"src":"kepek/teher.webp","w":1100,"h":571,"wall":[43.7,1056.3,566.6],"wins":[[144.9,243.6,58.5,93.4],[295.1,243.6,58.5,93.4],[744.7,243.6,58.5,93.4],[144.9,415.6,58.5,92.5],[295.1,415.6,58.5,92.5],[744.7,415.6,58.5,92.5],[895.7,415.6,58.5,92.5],[445.2,365.8,59.4,39.3],[595.4,365.8,59.4,39.3]]},"metrofal":{"src":"kepek/metrofal.webp","w":1344,"h":649,"stripe":[121.0,144.0],"base":559.0},"haz":{"src":"kepek/haz.webp","w":560,"h":313},"templom":{"src":"kepek/templom.webp","w":420,"h":544},"berhaz":{"src":"kepek/berhaz.webp","w":560,"h":414},"csarnok":{"src":"kepek/csarnok.webp","w":760,"h":376},"remiz":{"src":"kepek/remiz.webp","w":900,"h":426},"fahaz":{"src":"kepek/fahaz.webp","w":520,"h":293},"kemenyek":{"src":"kepek/kemenyek.webp","w":640,"h":260},"hid":{"src":"kepek/hid.webp","w":1287,"h":238,"deck":197.0},"piller":{"src":"kepek/piller.webp","w":82,"h":148},"latkep":{"src":"kepek/latkep.webp","w":1493,"h":168},"rendezo":{"src":"kepek/rendezo.webp","w":1493,"h":160},"skoda":{"src":"kepek/skoda.webp","w":300,"h":128},"lada":{"src":"kepek/lada.webp","w":300,"h":97},"allo":{"src":"kepek/allo.webp","w":600,"h":216,"f":[[0.0,0.9,87.4,214.7,44.6],[79.9,22.6,81.3,192.2,121.7],[164.4,3.8,69.1,212.4,197.8],[230.2,0.0,72.4,215.7,279.1],[310.1,9.9,72.4,205.3,345.8],[386.2,4.7,59.7,210.5,420.5],[451.1,9.9,61.6,205.3,493.3],[507.9,8.0,92.1,207.7,577.9]]},"jaras":{"src":"kepek/jaras.webp","w":1344,"h":756,"f":[[[137.0,10.0,58.0,115.0,164.0],[470.0,10.0,58.0,115.0,505.0],[809.0,10.0,59.0,115.0,837.0],[1139.0,11.0,62.0,114.0,1167.0]],[[137.0,136.0,59.0,115.0,170.0],[475.0,136.0,59.0,115.0,506.0],[809.0,136.0,59.0,115.0,840.0],[1139.0,136.0,61.0,115.0,1174.0]],[[135.0,259.0,59.0,118.0,168.0],[474.0,259.0,59.0,118.0,507.0],[809.0,260.0,60.0,117.0,840.0],[1138.0,259.0,65.0,118.0,1171.0]],[[111.0,392.0,84.0,111.0,172.0],[449.0,392.0,83.0,111.0,509.0],[786.0,392.0,75.0,111.0,845.0],[1113.0,393.0,87.0,110.0,1176.0]],[[132.0,511.0,63.0,118.0,170.0],[469.0,512.0,59.0,117.0,509.0],[808.0,511.0,63.0,118.0,839.0],[1137.0,511.0,64.0,118.0,1171.0]],[[137.0,638.0,60.0,117.0,168.0],[475.0,638.0,59.0,117.0,507.0],[808.0,638.0,60.0,117.0,839.0],[1139.0,638.0,62.0,117.0,1171.0]]]}}/*/foto*/;
 const CAR_IMG='kepek/metro.webp',PM=PHOTO.metro;
@@ -696,7 +710,7 @@ function photoVeh(v,P,im){const[c,g]=vCanvas(P.L,P.H);g.drawImage(im,0,0,P.L,P.H
   if(P.doors){v.doors=P.doors.map(([c,w])=>({c,w}));v.doorT=P.dT;v.doorB=P.dB}
   if(P.wins){v.wins=P.wins;v.winT=P.wT;v.winB=P.wB}else delete v.wins;
   if(P.exh){v.exh=P.exh;if(v.steam)v.chimTop=P.exh[1]}
-  if(v.steam&&P.dr)v.steam.dr=P.dr;
+  if(v.steam&&P.dr)v.steam.dr=P.dr;if(P.head){v.head=P.head;[v.headX,v.headH]=P.head[0]}
   return v}
 function imgOK(i){return!!(i&&i.complete&&i.naturalWidth>0)}
 // épület-, táj-, ember- és autóképek (FOTO); amíg egy kép nem töltődött be, a régi rajz látszik
@@ -1700,7 +1714,7 @@ function camTarget(ppm){const vw=W/ppm,m=cam.mode;
   if(m==='szer')return S.x-TRAIN_L/2-vw/2;
   if(m==='hatra')return S.x-TRAIN_L-vw*.7;
   return S.x-(W-90)*.72/ppm}
-function setCam(m){cam.mode=m;cam.off=0;cam.sw=true;$('bCam').textContent=CAMN[m]}
+function setCam(m){cam.mode=m;cam.off=0;cam.sw=true;$('camL').textContent=CAMN[m]}
 function setZoom(z){cam.z[cam.mode]=clamp(z,.35,10)}
 function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
 function render(dt){
@@ -2069,10 +2083,10 @@ function drawTrackBed(ppm,railY,X,vx0,vx1,lit){const E=SEA,tc=(c,k=0)=>rgb(mix(m
   if(lit>0){ctx.fillStyle=`rgba(16,22,30,${lit*.8})`;ctx.fillRect(0,railY-.06*ppm,W,.6*ppm)}ctx.restore();
   ctx.fillStyle=tc(E.grass,.1);for(let px=0;px<W;px+=3){const h=hash(Math.floor((px/ppm+vx0)*3.3));if(h>.55)ctx.fillRect(px,railY+(.38+h*.08)*ppm,2,(.1+h*.1)*ppm)}
   // betonaljak végei, sín (talp, gerinc, fej), sínleerősítés
-  if(ppm>3.5){for(let x=Math.floor(vx0/.6)*.6;x<vx1;x+=.6){const px=X(x);ctx.fillStyle=tc([168,164,156]);ctx.fillRect(px,railY-.13*ppm,.26*ppm,.12*ppm);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(px,railY-.03*ppm,.26*ppm,.02*ppm);
-    if(ppm>14){ctx.fillStyle='#3a3530';ctx.fillRect(px+.06*ppm,railY-.17*ppm,.14*ppm,.05*ppm)}}}
-  ctx.fillStyle='#4a443d';ctx.fillRect(0,railY-.16*ppm,W,Math.max(1,.03*ppm));ctx.fillStyle='#57514a';ctx.fillRect(0,railY-.15*ppm,W,Math.max(1,.04*ppm));
-  ctx.fillStyle='#5e5850';ctx.fillRect(0,railY-.2*ppm,W,Math.max(2,.06*ppm));ctx.fillStyle=rgb(mix([206,202,194],[90,92,98],lit));ctx.fillRect(0,railY-.2*ppm,W,Math.max(1,.015*ppm));
+  if(ppm>3.5){for(let x=Math.floor(vx0/.6)*.6;x<vx1;x+=.6){const px=X(x);ctx.fillStyle=tc([168,164,156]);ctx.fillRect(px,railY+.04*ppm,.26*ppm,.12*ppm);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(px,railY+.14*ppm,.26*ppm,.02*ppm);
+    if(ppm>14){ctx.fillStyle='#3a3530';ctx.fillRect(px+.06*ppm,railY,.14*ppm,.05*ppm)}}}
+  ctx.fillStyle='#4a443d';ctx.fillRect(0,railY+.01*ppm,W,Math.max(1,.03*ppm));ctx.fillStyle='#57514a';ctx.fillRect(0,railY+.02*ppm,W,Math.max(1,.04*ppm));
+  ctx.fillStyle='#5e5850';ctx.fillRect(0,railY-.03*ppm,W,Math.max(2,.06*ppm));ctx.fillStyle=rgb(mix([206,202,194],[90,92,98],lit));ctx.fillRect(0,railY-.03*ppm,W,Math.max(1,.015*ppm));
   // fűcsomók, gaz a töltésen és a mezőn
   const gc=tc(E.snow?[200,206,214]:mix(E.grass,[40,70,30],.35)),fl=E.k==='nyár'||E.k==='tavasz'?['#e8d24a','#f2efe6','#c04a8a','#e07a2a']:['#c8a050','#a07040'];
   if(!eco())for(let x=Math.floor(vx0/1.1)*1.1;x<vx1;x+=1.1){const h=hash(x*.61+3),eh=embH(x),onSlope=h<.55,y=onSlope?railY+(.5+h/.55*eh*.9)*ppm:railY+(.5+eh+(h-.55)/.45*Math.max(2,(H-railY)/ppm-eh))*ppm;if(y>H+4)continue;const sx=X(x),hh=(.22+hash(x*1.3)*.4)*ppm;
@@ -2247,11 +2261,11 @@ function railNight(ppm,railY,platTop,X,vx0,vx1){
   ctx.restore();
 }
 function railHeadlight(ppm,railY,X){
-  if(S.dir<0)return;const v=CARS[0].v,hx=S.x-(v.headX||.3),hh=v.headH||2,p=carPt(0,X(hx),railY-hh*ppm,ppm,railY,X),nt=(RD?1-RD.dl:0)*(R.ww2?.3:1);
+  if(S.dir<0)return;const v=CARS[0].v,hx=v.headX||.3,hh=v.headH||2,lamps=(v.head||[[hx,hh],[hx,hh-1.25]]).map(([x,h])=>carPt(0,X(S.x-x),railY-h*ppm,ppm,railY,X)),p=lamps[0],nt=(RD?1-RD.dl:0)*(R.ww2?.3:1);
   ctx.save();ctx.globalCompositeOperation='lighter';
   if(nt>.2){const L=90*ppm,lg=ctx.createLinearGradient(p[0],0,p[0]+L,0);lg.addColorStop(0,`rgba(255,240,205,${.3*nt})`);lg.addColorStop(.4,`rgba(255,236,190,${.1*nt})`);lg.addColorStop(1,'rgba(255,236,190,0)');
     ctx.fillStyle=lg;ctx.beginPath();ctx.moveTo(p[0],p[1]-.15*ppm);ctx.lineTo(p[0]+L,railY-6*ppm);ctx.lineTo(p[0]+L,railY+.5*ppm);ctx.lineTo(p[0],p[1]+.15*ppm);ctx.fill()}
-  for(const[dx,dy,r0]of[[0,0,1],[0,1.25,.8]]){const yy=p[1]+dy*ppm,r=(.35+.7*nt)*ppm*r0,rg=ctx.createRadialGradient(p[0],yy,0,p[0],yy,r);rg.addColorStop(0,'rgba(255,250,225,.95)');rg.addColorStop(.35,'rgba(255,235,180,.4)');rg.addColorStop(1,'rgba(255,220,160,0)');ctx.fillStyle=rg;ctx.fillRect(p[0]-r,yy-r,2*r,2*r)}
+  lamps.forEach(([lx,yy],k)=>{const r=(.35+.7*nt)*ppm*(k?.8:1),rg=ctx.createRadialGradient(lx,yy,0,lx,yy,r);rg.addColorStop(0,'rgba(255,250,225,.95)');rg.addColorStop(.35,'rgba(255,235,180,.4)');rg.addColorStop(1,'rgba(255,220,160,0)');ctx.fillStyle=rg;ctx.fillRect(lx-r,yy-r,2*r,2*r)});
   ctx.restore()}
 // vonatvég: piros zárjelző lámpa (személyvonat) vagy zárjelző tábla (tehervonat)
 function railTail(ppm,railY,X){const c=CARS[CARS.length-1],v=c.v,rx=X(S.x-TRAIN_L)+(v.tailX||.2)*ppm,nt=RD?1-RD.dl:0;
@@ -2455,7 +2469,7 @@ function toast(t,kind=''){const box=$('toasts'),el=document.createElement('div')
 function buildLever(){const lv=$('lever');lv.innerHTML='';LV.forEach(([a,b,c],i)=>{const bt=document.createElement('button');bt.className=c;bt.dataset.i=i;bt.innerHTML=`${a}<small>${b}</small>`;
   bt.addEventListener('pointerdown',e=>{e.preventDefault();if(!paused){aInit();setLever(i)}});lv.appendChild(bt)});updLever()}
 function updLever(){[...$('lever').children].forEach(b=>b.classList.toggle('act',+b.dataset.i===S.lever))}
-function updDoorBtn(){const b=$('bDoor'),o=S.doorState!=='closed';if(R&&R.freight){b.textContent=o?'Indulás':'Megállás';b.classList.toggle('open',o);return}b.textContent=o?(S.doorState==='warn'||S.doorState==='closing'?'Záródnak…':'Ajtók zárása'):'Ajtók nyitása';b.classList.toggle('open',o)}
+function updDoorBtn(){const b=$('bDoor'),o=S.doorState!=='closed';if(R&&R.freight){$('doorL').textContent=o?'Indulás':'Megállás';b.classList.toggle('open',o);return}$('doorL').textContent=o?(S.doorState==='warn'||S.doorState==='closing'?'Záródik…':'Ajtó zár'):'Ajtó nyit';b.classList.toggle('open',o)}
 function buildProg(){const pr=$('prog');pr.innerHTML='<div class="track"></div>';
   R.P.forEach((p,i)=>{const d=document.createElement('div');d.className='dot';d.style.left=`calc(8px + (100% - 16px) * ${p/R.len})`;d.style.borderColor=d.style.color=LINES[R.st[i].l].c;d.id='pd'+i;d.title=R.st[i].n;pr.appendChild(d)});
   const t=document.createElement('div');t.className='trn';t.id='ptr';pr.appendChild(t);
@@ -2478,15 +2492,15 @@ function updHud(){
   $('clock').textContent=clockStr(S.t);$('score').textContent=S.score;$('pax').textContent=R.ww2?Math.round(S.war?S.war.dmg:0)+'%':S.onboard;
   $('lDoor').className='lamp '+(S.doorState==='closed'?'g':'r');$('lDoor').textContent=R.freight?(S.doorState==='closed'?'MENET':'ÁLLVA'):S.doorState==='closed'?'AJTÓ ZÁRVA':'AJTÓ NYITVA';
   $('lArs').className='lamp '+(S.ars.act?'r':S.ars.over?'a':'');$('lVb').className='lamp '+(S.eb?'r':'');
-  const bd=$('bDir');bd.classList.toggle('rev',S.dir<0);$('dirL').textContent=S.dir>0?'E':'H';bd.setAttribute('aria-label','Irányváltó: '+(S.dir>0?'előre':'hátra'));
-  const sb=$('b112'),xa=S.crash&&S.crash.acc;sb.classList.toggle('alert',!!S.inc&&!S.inc.called||!!xa&&xa.ph==='hit'&&!xa.called);sb.textContent=S.inc&&S.inc.called&&S.inc.phase!=='crew'?'112 · '+Math.max(0,Math.ceil(S.inc.ct)):'112';
+  const bd=$('bDir');bd.classList.toggle('rev',S.dir<0);$('dirL').textContent=S.dir>0?'Előre':'Hátra';bd.setAttribute('aria-label','Irányváltó: '+(S.dir>0?'előre':'hátra'));
+  const sb=$('b112'),xa=S.crash&&S.crash.acc;sb.classList.toggle('alert',!!S.inc&&!S.inc.called||!!xa&&xa.ph==='hit'&&!xa.called);sb.lastChild.textContent=S.inc&&S.inc.called&&S.inc.phase!=='crew'?Math.max(0,Math.ceil(S.inc.ct))+' mp':'Segély';
   $('lDir').textContent=S.dir>0?'ELŐRE':'HÁTRA';$('lDir').className='lamp '+(S.dir>0?'':'a');
   const f=clamp(S.x/R.len,0,1);$('ptr').style.left=`calc(8px + (100% - 16px) * ${f})`;
   const nm=$('pnm');const ni=Math.min(R.n-1,S.cur>=0?S.cur:S.next);nm.textContent=`${ni+1}/${R.n} · ${R.st[ni].n}`;nm.style.left=f<.5?`calc(8px + (100% - 16px) * ${f})`:'auto';nm.style.right=f<.5?'auto':`calc(8px + (100% - 16px) * ${1-f})`;nm.style.maxWidth=`calc(100% - 12px - (100% - 16px) * ${f<.5?f:1-f})`;
   for(let i=0;i<R.n;i++){const d=$('pd'+i);if(d)d.classList.toggle('done',!!S.served[i])}
 }
 
-const APP_VER='2026.12.19-1',SHARE_URL='https://m3metro.vercel.app';
+const APP_VER='2026.12.19-2',SHARE_URL='https://m3metro.vercel.app';
 /* ---------- QR-kód generátor (bájt mód, M szint, 1–10. verzió) ---------- */
 const QR=(()=>{
   const ECC=[-1,10,16,26,18,24,16,18,22,22,26],NB=[-1,1,1,1,2,2,4,4,4,5,5];
