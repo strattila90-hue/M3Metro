@@ -1,0 +1,118 @@
+[
+ {
+  "key": "allomas_szemely",
+  "px": [
+   1344,
+   728
+  ],
+  "ppm": 56
+ },
+ {
+  "key": "allomas_teher",
+  "px": [
+   1344,
+   728
+  ],
+  "ppm": 56
+ },
+ {
+  "key": "metro_allomas",
+  "px": [
+   3260,
+   144
+  ],
+  "ppm": 20,
+  "allomas": "Deák Ferenc tér",
+  "fal": "#9d473b"
+ },
+ {
+  "key": "metro_allomas_reszlet",
+  "px": [
+   2576,
+   403
+  ],
+  "ppm": 56,
+  "allomas": "Deák Ferenc tér",
+  "fal": "#9d473b"
+ },
+ {
+  "key": "falusi_haz",
+  "px": [
+   336,
+   481
+  ],
+  "ms": 56
+ },
+ {
+  "key": "falusi_templom",
+  "px": [
+   515,
+   817
+  ],
+  "ms": 56
+ },
+ {
+  "key": "varosi_haz",
+  "px": [
+   414,
+   302
+  ],
+  "ms": 56
+ },
+ {
+  "key": "varosi_haz_csarnokkal",
+  "px": [
+   716,
+   302
+  ],
+  "ms": 56
+ },
+ {
+  "key": "leegett_falu",
+  "px": [
+   526,
+   168
+  ],
+  "ms": 56
+ },
+ {
+  "key": "belarusz_fahaz",
+  "px": [
+   291,
+   246
+  ],
+  "ms": 56
+ },
+ {
+  "key": "pesti_latkep",
+  "px": [
+   1600,
+   600
+  ],
+  "ppm": 10,
+  "kepernyo": [
+   1600,
+   1000
+  ]
+ },
+ {
+  "key": "futohaz_remiz",
+  "px": [
+   600,
+   260
+  ],
+  "kepernyo": [
+   1000,
+   560
+  ]
+ },
+ {
+  "key": "deli_osszekoto_hid",
+  "px": [
+   1760,
+   176
+  ],
+  "ppm": 8,
+  "hossz": 200
+ }
+]
