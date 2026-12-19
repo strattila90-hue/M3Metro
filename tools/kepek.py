@@ -62,6 +62,61 @@ HEAD = {
   'bzmot': [(.67, 3.6), (.56, 1.87)], 'btx': [(.57, 3.62), (.53, 1.78)],
   'eu': [(.96, 3.8), (.64, 1.62)], 'm424': [(1.68, 4.59), (.70, 1.87)], 'br52': [(1.48, 3.6), (.69, 1.62)],
 }
+# gőzmozdonyok hajtóműve, méterben (x a kép bal szélétől, y a kép tetejétől):
+# cyl: a henger hátsó fedele, py: a dugattyú tengelye, cr: forgattyúsugár, main: a hajtott kerék sorszáma,
+# guide: a keresztfej-vezeték eleje.  A képről a rudakat eltávolítjuk, a játék mozgatva rajzolja őket.
+STEAM = {
+  'eu': dict(cyl=9.2, py=3.8, cr=.35, main=2, guide=7.3, link=(7.25, 3.5)),
+  'm424': dict(cyl=10.0, py=3.85, cr=.33, main=2, guide=8.6, link=(7.55, 3.45)),
+  'br52': dict(cyl=10.1, py=3.55, cr=.33, main=2, guide=9.0, link=(8.3, 3.15)),
+}
+
+def spokes(a):
+    """A kerék küllőinek száma a gyűrű menti fényesség periodicitásából."""
+    import numpy as np
+    R = a.shape[0] / 2; g = a[..., :3].mean(2); n = 720; prof = np.zeros(n)
+    for f in (.5, .6, .7):
+        t = np.arange(n) / n * 2 * np.pi
+        prof += g[(R + np.sin(t) * R * f).astype(int), (R + np.cos(t) * R * f).astype(int)]
+    sp = np.abs(np.fft.rfft(prof - prof.mean()))
+    return int(np.argmax(sp[8:25]) + 8)
+
+def clean_wheel(im, wheels, R):
+    """Rudak nélküli hajtókerék: a küllőszög szerinti elforgatott másolatok mediánja, az összes hajtókerékből."""
+    import numpy as np
+    stack = []; Ri = int(round(R))
+    for cx, cy in wheels:
+        c = im.crop((round(cx) - Ri, round(cy) - Ri, round(cx) + Ri, round(cy) + Ri))
+        n = spokes(np.array(c).astype(float))
+        stack += [np.array(c.rotate(360 * k / n, Image.BICUBIC)) for k in range(n)]
+    m = np.median(np.array(stack), axis=0).astype('uint8')
+    yy, xx = np.mgrid[:m.shape[0], :m.shape[1]]
+    m[..., 3] = np.where((xx - Ri + .5) ** 2 + (yy - Ri + .5) ** 2 <= (Ri - .5) ** 2, 255, 0)
+    return Image.fromarray(m)
+
+def steam_gear(k, im, o):
+    """A hajtómű rudjainak eltávolítása a képről (inpaint) és a tiszta kerék elmentése."""
+    import numpy as np, cv2
+    g = STEAM[k]; drv = [w for w in o['w'] if abs(w[2] - o['dr']) < .01]; R = drv[0][2] * PPM
+    wh = clean_wheel(im, [(x * PPM, y * PPM) for x, y, _ in drv], R); save(wh, k + '_kerek')
+    # az ellensúly színe: a küllők (vöröses képpontok) mediánja
+    q = np.array(wh).astype(float); n = q.shape[0]; yy, xx = np.mgrid[:n, :n]
+    d = np.hypot(xx - n / 2 + .5, yy - n / 2 + .5) / (n / 2)
+    red = (d > .3) & (d < .8) & (q[..., 0] > q[..., 1] * 1.4) & (q[..., 0] > 70)
+    cw = '#%02x%02x%02x' % tuple(int(np.median(q[..., i][red])) for i in range(3))
+    a = np.array(im); mask = np.zeros(a.shape[:2], 'uint8')
+    x0, x1 = int((drv[0][0] - drv[0][2] - .05) * PPM), int(g['cyl'] * PPM)
+    y0, y1 = int((g['py'] - .2) * PPM), int((drv[0][1] + .32) * PPM)
+    # az utolsó hajtókerék előtt csak a dugattyúrúd sávja (a futókerék felső fele megmarad)
+    xa, yb = int((drv[-1][0] + drv[-1][2]) * PPM), int((g['py'] + .18) * PPM)
+    mask[y0:y1, x0:xa] = 255; mask[y0:yb, xa:x1] = 255
+    rgb = cv2.inpaint(np.ascontiguousarray(a[..., :3]), mask, 6, cv2.INPAINT_TELEA)
+    al = cv2.inpaint(np.ascontiguousarray(a[..., 3]), mask, 6, cv2.INPAINT_TELEA)
+    main = drv[g['main']]
+    o['rod'] = dict(g, L=round((g['guide'] + g['cyl']) / 2 - main[0], 3), drive=[w[0] for w in drv], ay=drv[0][1], cw=cw,
+                    wheel=f'kepek/{k}_kerek.webp')
+    return Image.fromarray(np.dstack([rgb, al]))
+
 # a "Tyepluska" képe mindkét tyepluska-kocsié
 ALIAS = {'tep2': 'tep'}
 
@@ -178,7 +233,6 @@ def vehicle(k, srcdir):
                 for y in range(int(m['wT'] * Hp / ch) + 2, int(m['wB'] * Hp / ch) - 1):
                     px[x, y] = min(px[x, y], 70)
         im.putalpha(a)
-    save(im, k)
     r = lambda v: round(v, 3)
     o = dict(src=f'kepek/{k}.webp', L=L, H=H,
              w=[[r(x * sx), r(y * sy), r(rr * sx)] for x, y, rr in m['w']])
@@ -196,6 +250,9 @@ def vehicle(k, srcdir):
         o['dr'] = r(m['w'][0][2] * sx)
     if k in HEAD:
         o['head'] = [list(h) for h in HEAD[k]]
+    if k in STEAM:
+        im = steam_gear(k, im, o)
+    save(im, k)
     return o
 
 def main():
