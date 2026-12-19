@@ -1,5 +1,7 @@
 # Járművek rajzai
 
+> **Megjegyzés:** a játék mostantól fényképszerű képeket használ a járművekhez (lásd [`../kepek`](../kepek/README.md)). Az itt látható rajzok a játék saját, rajzolt változatai; ezek tartalékként maradtak meg (amíg a kép betöltődik, illetve a DR G 10 és az Om kocsinál, amelyekhez nincs kép).
+
 Mind a 25 jármű, amely az M3Metro játékban szerepel, külön PNG-ben, valamint egy összesítő lap: [`osszes.png`](osszes.png).
 
 ![Az összes jármű](osszes.png)

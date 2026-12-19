@@ -1,5 +1,7 @@
 # Épületek rajzai
 
+> **Megjegyzés:** a játék mostantól fényképszerű képeket használ az épületekhez és a tájhoz (lásd [`../kepek`](../kepek/README.md)). Az itt látható rajzok a játék saját, rajzolt változatai; ezek tartalékként maradtak meg, amíg a kép betöltődik.
+
 Az M3Metro játék összes épülete és építménye, külön PNG-ben, valamint egy összesítő lap: [`osszes.png`](osszes.png).
 
 ![Az összes épület](osszes.png)

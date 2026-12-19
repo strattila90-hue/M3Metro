@@ -1,7 +1,9 @@
 // M3 Metró Szimulátor – offline működés.
 // Telepítéskor mindent letölt (játék, ikonok, betűtípusok), utána net nélkül is indul.
-const C='metro-szim-v20';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
+const C='metro-szim-v21';
+// a fotószerű képek (tools/kepek.py írja be)
+const KEPEK=/*kepek*/["allo.webp", "allomas.webp", "berhaz.webp", "bhv.webp", "br52.webp", "br52_t.webp", "btx.webp", "bzmot.webp", "csarnok.webp", "eas1.webp", "eas2.webp", "eu.webp", "eu_t.webp", "fahaz.webp", "gbs1.webp", "haz.webp", "hid.webp", "jaras.webp", "kemenyek.webp", "lada.webp", "latkep.webp", "m41.webp", "m424.webp", "m424_t.webp", "m44.webp", "mavg.webp", "mavo.webp", "metro.webp", "metrofal.webp", "piller.webp", "remiz.webp", "rendezo.webp", "skoda.webp", "sovo.webp", "teher.webp", "templom.webp", "tep.webp", "v43.webp", "zaes1.webp", "zaes2.webp"]/*/kepek*/;
+const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png',...KEPEK.map(f=>'./kepek/'+f)];
 const FONT_CSS='https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap';
 async function precacheFonts(c){
   try{const r=await fetch(FONT_CSS,{mode:'cors'});if(!r.ok)return;const css=await r.clone().text();await c.put(FONT_CSS,r);
