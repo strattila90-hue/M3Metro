@@ -84,7 +84,7 @@ Az „egység” a táj középső sávjának mértéke (`ms = 0,42 · px/m`).
 
 - **Állomásépületek:** a fal szélei és alja ki van mérve (`wall`), így a fal pontosan 17 m széles a játékban; a névtábla és az óra a régi helyén marad. Éjjel az ablakok egy része kivilágít (`wins`).
 - **Metrófal:** szürkeárnyalatos, a csempe átlaga 215-re normálva. A játék az állomás színével szorozza (`multiply`), a vonalcsíkot (`stripe`) a vonal színével festi, az alsó betonsávot (`base`) semleges szürkével.
-- **Emberek:** az álló és a járó alak párban van (pl. a zöld kabátos nő áll és jár is). A kalauz a sapkás, a pályamunkás a narancs mellényes alak. A háborús (1939–45) menetekben a rajzolt alakok maradnak, mert a fényképek mai ruhás embereket mutatnak.
+- **Emberek:** az álló és a járó alak párban van (pl. a zöld kabátos nő áll és jár is). A kalauz a sapkás, a pályamunkás a narancs mellényes alak. A háborús (1939–45) menetekben is a fényképes alakok jelennek meg.
 - **Autók:** a vasúti átjárón áthaladó autók szemből vagy hátulról látszanak; ehhez nincs kép, ezek rajzolva maradtak. Az országúton haladó autók oldalnézetből Škoda és Lada képet kaptak.
 
 Nem használt forrásképek: `03` és `04` (helyettük a v2 változatok), `38` és `41` (egyfázisú járó alakok; helyettük a `42` járásfázisai), `43` (kerékrugózás, csak minta).
