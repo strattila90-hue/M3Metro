@@ -1631,7 +1631,7 @@ function posterArt(t){if(POSTC[t])return POSTC[t];const c=document.createElement
     g.fillStyle='#f6e7b4';g.fillRect(70,100,30,30);T('HIDEG',218,58,46,'#fff');T('SÖR',218,108,60,'#fff8e0');T('csak 18 éven felülieknek',218,152,15,'#ffe2a6','600')}
   else if(t===7){g.fillStyle='#f0c419';g.fillRect(0,0,320,170);g.fillStyle='#fff3a8';for(let k=0;k<9;k++){const x=(k*71)%320,y=(k*43)%170;g.beginPath();for(let a=0;a<10;a++){const r=a%2?5:13,q=a*Math.PI/5;g.lineTo(x+Math.cos(q)*r,y+Math.sin(q)*r)}g.fill()}
     T('NYERJ!',160,72,76,'#c8281e');T('sorsjegy minden trafikban',160,134,22,'#5a3a00','600')}
-  else{g.fillStyle='#f4f1e8';g.fillRect(0,0,320,170);g.fillStyle='#2a77cf';g.fillRect(0,0,320,34);T('BKV · ÁLLÁS',160,18,22,'#fff');T('Metróvezetőket',160,72,40,'#16365f');T('keresünk!',160,112,40,'#16365f');
+  else{g.fillStyle='#f4f1e8';g.fillRect(0,0,320,170);g.fillStyle='#2a77cf';g.fillRect(0,0,320,34);T('ÁLLÁSAJÁNLAT',160,18,22,'#fff');T('Metróvezetőket',160,72,40,'#16365f');T('keresünk!',160,112,40,'#16365f');
     g.fillStyle='#2a77cf';g.fillRect(70,140,180,16);g.fillStyle='#f4f1e8';for(let x=82;x<240;x+=30)g.fillRect(x,143,18,8)}
   return POSTC[t]=c}
 // a sínfal élete: kosz-csíkok, plakátok (a szerelvény teteje fölött), kiégett/villódzó lámpa
