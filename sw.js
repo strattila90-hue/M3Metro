@@ -1,6 +1,6 @@
 // M3 Metró Szimulátor – offline működés.
 // Telepítéskor mindent letölt (játék, ikonok, betűtípusok), utána net nélkül is indul.
-const C='metro-szim-v25';
+const C='metro-szim-v26';
 // a fotószerű képek (tools/kepek.py írja be)
 const KEPEK=/*kepek*/["allo.webp", "allomas.webp", "berhaz.webp", "bhv.webp", "br52.webp", "br52_kerek.webp", "br52_t.webp", "btx.webp", "bzmot.webp", "csarnok.webp", "eas1.webp", "eas2.webp", "eu.webp", "eu_kerek.webp", "eu_t.webp", "fahaz.webp", "gbs1.webp", "haz.webp", "hid.webp", "jaras.webp", "kemenyek.webp", "lada.webp", "latkep.webp", "m41.webp", "m424.webp", "m424_kerek.webp", "m424_t.webp", "m44.webp", "mavg.webp", "mavo.webp", "metro.webp", "metrofal.webp", "piller.webp", "remiz.webp", "rendezo.webp", "skoda.webp", "sovo.webp", "teher.webp", "templom.webp", "tep.webp", "v43.webp", "zaes1.webp", "zaes2.webp"]/*/kepek*/;
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png',...KEPEK.map(f=>'./kepek/'+f)];
