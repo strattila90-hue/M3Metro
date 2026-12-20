@@ -26,6 +26,10 @@ A kerekeket a játék a képből vágja ki és forgatja (`photoWheels`, `drawPho
 - csak az alsó félgyűrű (a sugár 40–97%-a) forog, a felső rész (keret, rugók) áll;
 - nagy sebességnél elmosott változat jelenik meg (16 elforgatott másolat, egyenként 1/6 átlátszósággal).
 
+A gőzmozdonyok (`eu`, `m424`, `br52`) hajtóműve mozog (`STEAM` a `tools/kepek.py`-ban):
+- a képről a rudak sávját kiretusáljuk (OpenCV inpaint), a játék rajzolja rá a csatló- és hajtórudat, a keresztfejet, a dugattyúrudat és az excenterrudat a kerekek szögével együtt;
+- a hajtókerekek tiszta, rudak nélküli képe (`*_kerek.webp`) a fotó összes hajtókerekének és küllőszámnyi elforgatásuknak a mediánja; a sáv fölött teljes kerékként forog, rajta ellensúllyal.
+
 A mozdonyok és motorkocsik homlokfényei a képen látható lámpáknál világítanak (`HEAD` a `tools/kepek.py`-ban: távolság a jármű elejétől és magasság, méterben).
 
 A metró és a személykocsik ablaka félig átlátszó (alfa ≤ 70), mögötte a játék rajzolja a kivilágított utasteret és az utasokat.
@@ -44,15 +48,15 @@ A metró és a személykocsik ablaka félig átlátszó (alfa ≤ 70), mögötte
 | `zaes1` | 12_Zaes_tartalykocsi_fekete.png | – | 12.6 × 4.904 | 706 × 275 | 4 | 39 KB |
 | `zaes2` | 13_Zaes_tartalykocsi_szurke.png | – | 12.6 × 5.057 | 706 × 283 | 4 | 37 KB |
 | `gbs1` | 14_Gbs_fedett_teherkocsi.png | – | 14 × 4.547 | 784 × 255 | 2 | 34 KB |
-| `eu` | 25_Eu_gozmozdony.png | igen | 11.6 × 4.672 | 650 × 262 | 5 | 52 KB |
+| `eu` | 25_Eu_gozmozdony.png | igen | 11.6 × 4.672 | 650 × 262 | 5 | 50 KB |
 | `eu_t` | 26_Eu_szerkocsi.png | – | 8.4 × 3.713 | 470 × 208 | 4 | 23 KB |
 | `tep` | 27_Tyeplushka_vagon.png | – | 7.6 × 3.452 | 426 × 193 | 2 | 20 KB |
 | `sovo` | 28_Szovjet_nyitott_kocsi.png | – | 7.4 × 2.528 | 414 × 142 | 2 | 18 KB |
-| `m424` | 29_MAV_424_Bivaly_gozmozdony.png | igen | 13.6 × 4.954 | 762 × 277 | 6 | 61 KB |
+| `m424` | 29_MAV_424_Bivaly_gozmozdony.png | igen | 13.6 × 4.954 | 762 × 277 | 6 | 57 KB |
 | `m424_t` | 30_424_szerkocsi.png | – | 8.8 × 4.303 | 493 × 241 | 4 | 28 KB |
 | `mavg` | 31_MAV_G_fedett_kocsi.png | – | 8.6 × 3.701 | 482 × 207 | 2 | 22 KB |
 | `mavo` | 32_MAV_O_nyitott_kocsi.png | – | 8.4 × 2.865 | 470 × 160 | 2 | 19 KB |
-| `br52` | 33_DR_52_Kriegslok.png | – | 13.4 × 4.401 | 750 × 246 | 6 | 53 KB |
+| `br52` | 33_DR_52_Kriegslok.png | – | 13.4 × 4.401 | 750 × 246 | 6 | 51 KB |
 | `br52_t` | 34_DR_52_kadas_szerkocsi.png | igen | 9 × 4.189 | 504 × 235 | 4 | 24 KB |
 
 A `tep2` (második tyepluska) ugyanazt a képet használja, mint a `tep`. A DR G 10 (`g10`) és a DR Om (`om`) kocsihoz nincs kép a csomagban, ezek rajzolva maradtak.
