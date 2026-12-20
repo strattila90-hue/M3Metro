@@ -130,6 +130,8 @@ body.eco #scene::after,body.eco #scene::before{display:none}
 #bar .b.sw{min-width:78px;background:#4a4a3e}#bar .b.sw.on{background:#e7b21c;color:#16130a}#bar .b.sw.alert{animation:swp .6s steps(2) infinite}
 @keyframes swp{0%{background:#4a4a3e}50%{background:#c0392b}}
 @media (max-width:900px){#bar .b{min-width:58px;padding:0 6px;font-size:12px}#bar .b.door{min-width:100px}#bar .b.zm{min-width:48px}}
+/* kis telefon: a gombok összehúzódnak, hogy a váltóval együtt is kiférjenek */
+@container app (max-width:760px){#bar{left:8px;right:8px;gap:4px}#bar .b,#bar .b.zm,#bar .b.sw{min-width:0;flex:0 1 58px;padding:0 2px;font-size:11px}#bar .b.door{min-width:0;flex:0 1 92px}#bar .b svg{width:22px;height:22px}#prog{min-width:40px}}
 #prog{position:relative;flex:1;min-width:70px;height:60px}
 #prog .track{position:absolute;left:8px;right:8px;top:24px;height:2px;background:var(--m3);opacity:.7}
 #prog .dot{position:absolute;top:21px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--bg);border:2px solid var(--m3);box-sizing:border-box}
@@ -169,6 +171,8 @@ button:active{transform:translateY(1px)}
 .mbtn.sm>svg{width:20px;height:20px}
 @container app (max-width:520px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rveh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid #2a5c94;border-radius:6px;background:#14263b;font-size:15px}
+/* útvonalválasztó: az Indulás gomb görgetés közben is alul marad */
+.rgo{position:sticky;bottom:-16px;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 18px;margin:0 -16px -16px;padding:10px 16px 16px;background:linear-gradient(rgba(23,29,27,.82),#171d1b 40%);border-radius:0 0 8px 8px}
 .rveh .b,.gbtns .b{display:inline-flex;align-items:center;gap:6px}.rveh svg,.gbtns svg{width:16px;height:16px}
 .routes .tag{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:600;padding:0 5px;border-radius:3px;background:#3a2a10;color:var(--amber);margin-left:6px;vertical-align:2px}
 .garc{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
@@ -2740,7 +2744,14 @@ function timeJump(){if(!R||!R.ww2||!S.war||paused&&!ov.hidden&&!$('pCont'))retur
   if(W.demol){const d=W.demol.find(d=>!d.done&&d.x>S.x+1200);if(d&&(tx===null||d.x-1100<tx)){tx=d.x-1100;lab='a következő robbantás elé'}}
   if(W.sw){const e=W.sw.find(e=>!e.done&&e.a>S.x+1300);if(e&&(tx===null||e.a-1200<tx)){tx=e.a-1200;lab='a váltó elé'}}
   if(tx===null||tx<=S.x+50){tx=nextSt;lab=S.next<R.n?R.st[S.next].n+' elé':''}
-  tx=Math.min(tx,nextSt);if(tx<=S.x+50||S.doorState!=='closed'&&!R.freight)return toast('Most nincs hova ugrani');
+  tx=Math.min(tx,nextSt);
+  // közeli váltón, robbantáson, megszakadt sínen sosem ugrik át
+  let why='';const cap=(x,w)=>{if(x<tx){tx=x;lab=w+' elé';why=w}};
+  for(const e of W.sw||[])if(!e.done&&e.b>S.x)cap(e.a-1200,'a váltó');
+  for(const d of W.demol||[])if(!d.done&&d.x>S.x)cap(d.x-1100,'a robbantás helye');
+  for(const g of W.gaps)if(!g.fixed&&g.x>S.x)cap(g.x-150,'a megszakadt sín');
+  if(tx<=S.x+50&&why)return toast('Most nem lehet ugrani: előtted '+why);
+  if(tx<=S.x+50||S.doorState!=='closed'&&!R.freight)return toast('Most nincs hova ugrani');
   const d=tx-S.x;S.t+=d/Math.max(S.v,12);S.x=tx;S.v=Math.max(S.v,12);axles().forEach((o,i)=>S.ax[i]=Math.floor((S.x-o)/JOINT));cam.sw=true;
   toast('Időugrás: '+lab,'good')}
 // égbolt: bombázók, légvédelmi robbanások, világítórakéták
@@ -2858,7 +2869,7 @@ function updHud(){updSwBtn();
   for(let i=0;i<R.n;i++){const d=$('pd'+i);if(d)d.classList.toggle('done',!!S.served[i])}
 }
 
-const APP_VER='2026.12.20-6',SHARE_URL='https://m3metro.vercel.app';
+const APP_VER='2026.12.20-7',SHARE_URL='https://m3metro.vercel.app';
 /* ---------- QR-kód generátor (bájt mód, M szint, 1–10. verzió) ---------- */
 const QR=(()=>{
   const ECC=[-1,10,16,26,18,24,16,18,22,22,26],NB=[-1,1,1,1,2,2,4,4,4,5,5];
@@ -3189,7 +3200,7 @@ function showRoutes(){
    <div class="full rveh"><span>Jármű: <b id="rv">${pickLabel(ROUTES[cfg.route])}</b></span><button class="b" id="rVeh">${ico('train')}Járműcsere</button></div>
    ${grp('Metró','metro')}${grp('Személyvonat','pass',Dn.part+' – a táj a napszakot követi')}${grp('Tehervonat','freight')}${grp('II. világháború','ww2','részletek az Idővonalon')}
    <p class="full note">Nehézség: ${DIFF[cfg.diff].n} · Vasúti szakaszok: ${cfg.short?'rövidített (×0,6)':'valós hossz'} · Bemondó: ${{retro:'retro férfi',normal:'normál',off:'ki'}[cfg.voice]} — a Beállításokban módosítható.</p>
-   <button class="mbtn" id="rBack">Vissza</button><button class="mbtn pri" id="go">Indulás</button></div>`);
+   <div class="full rgo"><button class="mbtn" id="rBack">Vissza</button><button class="mbtn pri" id="go">Indulás</button></div></div>`);
   const bs=ov.querySelectorAll('.routes button');bs.forEach(b=>b.onclick=()=>{cfg.route=+b.dataset.i;saveCfg();bs.forEach(x=>x.classList.toggle('sel',x===b));$('rv').textContent=pickLabel(ROUTES[cfg.route])});
   ov.querySelectorAll('.routes canvas').forEach(c=>drawThumb(c,consistKeys(ROUTES[+c.dataset.r])));
   $('rVeh').onclick=()=>showGarage(showRoutes);$('rBack').onclick=showMain;$('go').onclick=startGame;
@@ -3256,7 +3267,10 @@ cv.addEventListener('contextrestored',resize);addEventListener('pageshow',resize
 let last=performance.now();
 let audT=0;
 // a következő képkockát előre kérjük: egy hiba nem állítja meg a játékot
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(!ov.hidden)try{menuScene();garScene()}catch(e){}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
+  // tartósan 30 fps alatt egyszer javasoljuk a takarékos grafikát
+  if(S&&S.started&&!paused&&!eco()&&!frame.tip){frame.ema=(frame.ema||.016)*.98+dt*.02;if(frame.ema>.034&&S.t>8){frame.tip=1;toast('Akadozik a kép? A Beállításokban a „Takarékos” grafika gyorsabb.')}}
+ if(!ov.hidden)try{menuScene();garScene()}catch(e){}
   if(S)try{if(!paused){const eb=step(dt);audT-=dt;if(audT<=0){audT=1/25;audioUpdate(eb)}}render(dt);hudT-=dt;if(hudT<=0){updHud();hudT=.08}}catch(e){if(!frame.err){frame.err=1;console.error(e)}}}
 for(const k in ESC)delete ESC[k];reset();resize();setCam(cam.mode);showMain();bootDeepLink();requestAnimationFrame(frame);
 </script>
