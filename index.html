@@ -762,7 +762,7 @@ const VNAME={metro:'81-717 metró',bzmot:'Bzmot motorvonat',m41:'M41 „Csörgő
 let CARS=[],DOORL=[],AXC=[];
 function buildConsist(id,rail,ks){
   const keys=ks||CONSISTS[id]||CONSISTS.metro;CARS=[];let off=0;
-  keys.forEach((k,i)=>{const v=veh(k);const flip=(id==='metro'&&i===keys.length-1)||(k==='btx');CARS.push({v,off,flip});off+=v.L+(rail?.12:GAP)});
+  keys.forEach((k,i)=>{const v=veh(k);const flip=(id==='metro'&&i===keys.length-1)||(k==='btx');CARS.push({v,off,flip,key:k});off+=v.L+(rail?.12:GAP)});
   TRAIN_L=off-(rail?.12:GAP);NCAR=CARS.length;
   DOORL=[];CARS.forEach((c,k)=>{if(c.v.pax&&c.v.doors)c.v.doors.forEach((d,j)=>DOORL.push({k,c:c.flip?c.v.L-d.c:d.c,w:d.w}))});
   DOORL.sort((a,b)=>a.k-b.k||b.c-a.c);
@@ -1382,7 +1382,7 @@ function step(dt){
   const Dy=R.dyn||DYN.metro,pf=S.v<Dy.pv?1:Math.pow(Dy.pv/S.v,1.15);
   let tgt=0;
   if(S.eb||lv==='VB')tgt=-Dy.vb;
-  else if(S.ars.act&&!R.ww2)tgt=-1.15*Dy.brk;
+  else if(S.ars.act&&!R.rail)tgt=-1.15*Dy.brk;
   else{tgt={T2:-1.15,T1:-.65,'0':0,'1':S.v<8.3?.35:0,'2':.65*pf,'3':.95*pf,'4':1.25*pf}[lv];tgt*=tgt<0?Dy.brk:Dy.acc}
   if(tgt>0&&!closed)tgt=0;
   if(tgt>0&&(S.inc||S.crash&&S.crash.acc&&S.crash.acc.ph==='hit')){tgt=0;S.lockT-=dt;if(S.lockT<=0){S.lockT=4;toast('Vészhelyzet – a menet a helyszín biztosításáig nem folytatható','bad')}}
@@ -1401,8 +1401,9 @@ function step(dt){
 
   // ARS
   const lim=S.dir>0?limitAt(S.x):10;S.lim=lim;
-  const over=kmh>lim+1.5;S.ars.over=over;
-  if(over){S.ars.t+=dt;if(!S.ars.act&&((S.ars.t>DIFF[cfg.diff].ars&&S.aCmd>-.3)||kmh>lim+8)){S.ars.act=true;S.score-=25;vib([80,60,80]);toast(R.ww2?'Túl gyors! Megengedett: '+lim+' km/h −25':R.sys+' beavatkozás – túllépted a '+lim+' km/h-t. −25','bad');sPssh(.16)}}
+  // gőzmozdonyon még nem volt vonatbefolyásoló: nincs jelzés, beavatkozás, pontlevonás
+  const over=!CARS[0].v.steam&&kmh>lim+1.5;S.ars.over=over;
+  if(over){S.ars.t+=dt;if(!S.ars.act&&((S.ars.t>DIFF[cfg.diff].ars&&S.aCmd>-.3)||kmh>lim+8)){S.ars.act=true;S.score-=25;vib([80,60,80]);toast(R.ww2?'Túl gyors! Megengedett: '+lim+' km/h −25':R.rail?R.sys+' jelzés – túllépted a '+lim+' km/h-t, fékezz! −25':R.sys+' beavatkozás – túllépted a '+lim+' km/h-t. −25','bad');sPssh(.16)}}
   else S.ars.t=0;
   if(S.ars.act&&kmh<lim-4)S.ars.act=false;
 
@@ -1747,19 +1748,23 @@ function buildSprites(){try{const c=document.createElement('canvas');c.width=SPR
 img.onload=buildSprites;if(img.complete&&img.naturalWidth)buildSprites();
 const sprOK=s=>s&&s.complete&&s.naturalWidth>0;
 const eco=()=>cfg.gfx==='eco';
-function camPPM(){const m=cam.mode,base=m==='szer'?W/(TRAIN_L+14):W/(R&&R.rail?100:72);return clamp(base*cam.z[m],2,H*.6)}
+function camBase(m){return m==='szer'?W/(TRAIN_L+14):W/(R&&R.rail?100:72)}
+// legfeljebb addig lehet távolítani, amíg a szerelvény eleje és vége egy képernyőn van
+function zMin(m){return Math.min(10,W/(TRAIN_L+14)/camBase(m))}
+function camPPM(){const m=cam.mode;return clamp(camBase(m)*Math.max(cam.z[m],zMin(m)),2,H*.6)}
 function camTarget(ppm){const vw=W/ppm,m=cam.mode;
   if(m==='fulke')return S.x-vw*.62;
   if(m==='szer')return S.x-TRAIN_L/2-vw/2;
   if(m==='hatra')return S.x-TRAIN_L-vw*.7;
   return S.x-(W-90)*.72/ppm}
 function setCam(m){cam.mode=m;cam.off=0;cam.sw=true;$('camL').textContent=CAMN[m]}
-function setZoom(z){cam.z[cam.mode]=clamp(z,.35,10)}
+function setZoom(z){cam.z[cam.mode]=clamp(z,zMin(cam.mode),10)}
 function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
 function render(dt){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   const tp0=camPPM();cam.ppm=cam.ppm?cam.ppm+(tp0-cam.ppm)*Math.min(1,dt*6):tp0;const ppm=cam.ppm;ppmNow=ppm;
   const railY=ppm<=H*.1?H*.63:H*.5+1.3*ppm;
+  {const vw=W/ppm,t0=camTarget(ppm);cam.off=clamp(cam.off,Math.min(0,S.x-TRAIN_L-vw*.9-t0),Math.max(0,S.x-vw*.1-t0))}
   const tgt=camTarget(ppm)+cam.off;if(cam.sw){cam.d=cam.last-tgt;cam.sw=false}cam.d*=Math.exp(-dt*5);const camX=tgt+cam.d;cam.last=camX;
   const X=wx=>(wx-camX)*ppm,vx0=camX-5,vx1=camX+W/ppm+5;
   const platTop=railY-PLAT_H*ppm,bandR=Math.max(8,Math.min(H-platTop-56,1.8*ppm));
@@ -1791,7 +1796,8 @@ function render(dt){
   for(let x=Math.floor(vx0/5)*5;x<vx1;x+=5){ctx.fillStyle='#5c4a2e';ctx.fillRect(X(x),railY-.3*ppm,.12*ppm,.3*ppm)}
   ctx.fillStyle='#7b766c';ctx.fillRect(0,railY-.1*ppm,W,Math.max(2,.12*ppm));ctx.fillStyle='#a9a396';ctx.fillRect(0,railY-.1*ppm,W,1);
   }
-  // szerelvény
+  // szerelvény (a vasúti kapcsolatok a járművek mögött: az ütközők eltakarják a kapocs közepét)
+  if(R.rail)railCouplers(ppm,railY,X);
   for(let k=0;k<CARS.length;k++){const c=CARS[k],v=c.v,left=S.x-c.off-v.L;if(left>vx1||left+v.L<vx0)continue;
     const lit=R.rail?RD.dl<.5:stationAt(left+v.L/2)>=0,ch=v.H*ppm,cw=v.L*ppm;
     const px=X(left),py=railY-ch,cs=S.car[k],cxs=px+cw/2;ctx.save();if(cfg.sway&&cs){ctx.translate(cxs,railY);ctx.rotate(cs.a);ctx.translate(-cxs,-railY-cs.y*(ppm+20))}
@@ -1802,7 +1808,7 @@ function render(dt){
       ctx.drawImage(spr,px,py,cw,ch);if(v.metro&&!v.wl)drawMetroHubs(px,py,cw/SPR_W,S.wd||0,c.flip,dt);drawVehWheels(ctx,v,px,py,ppm,'front',S.wd||0,S.slipd||0,c.flip,dt,v.metro&&spr===SPR.d);if(v.board&&ppm>10)drawBoard(v,px,py,ppm);if(v.steam)drawRods(v,px,py,ppm);ctx.restore()}
     else{ctx.fillStyle='#3d6c95';ctx.fillRect(px,py+ch*.12,cw,ch*.62)}
     if(S.doors>0)DOORL.forEach((d,i)=>{if(d.k===k)drawDoor(i,ppm,railY,X,lit)});ctx.restore()}
-  if(R.rail){railCouplers(ppm,railY,X)}else{drawCouplers(ppm,railY,X);drawHeadlight(ppm,railY,X)}
+  if(!R.rail){drawCouplers(ppm,railY,X);drawHeadlight(ppm,railY,X)}
   // vészfék: izzó kerekek
   if(S.ebOn){ctx.save();ctx.globalCompositeOperation='lighter';for(const o of axles()){const sx=X(S.x-o),sy=railY-.1*ppm;if(sx<-20||sx>W+20)continue;
     const rg=ctx.createRadialGradient(sx,sy,0,sx,sy,.9*ppm);rg.addColorStop(0,`rgba(255,150,40,${.35+Math.random()*.2})`);rg.addColorStop(1,'rgba(255,90,20,0)');ctx.fillStyle=rg;ctx.fillRect(sx-ppm,sy-ppm,2*ppm,2*ppm)}ctx.restore()}
@@ -2311,12 +2317,27 @@ function railTail(ppm,railY,X){const c=CARS[CARS.length-1],v=c.v,rx=X(S.x-TRAIN_
   for(const h of v.tail||[1.1]){const yy=railY-h*ppm;
     if(R.freight){ctx.fillStyle='#d8261c';ctx.fillRect(rx-.05*ppm,yy-.4*ppm,.1*ppm,.4*ppm);ctx.fillStyle='#f4f1e8';ctx.fillRect(rx-.05*ppm,yy-.2*ppm,.1*ppm,.2*ppm);continue}
     const r=(.5+nt)*ppm,rg=ctx.createRadialGradient(rx,yy,0,rx,yy,r);rg.addColorStop(0,'rgba(255,50,40,.7)');rg.addColorStop(1,'rgba(255,50,40,0)');ctx.fillStyle=rg;ctx.fillRect(rx-r,yy-r,2*r,2*r)}}
-// vasúti kapcsolat: csavarkapocs, fékcső a két jármű ütközői között
-function railCouplers(ppm,railY,X){const lw=v=>Math.max(1,v*ppm);ctx.lineCap='round';
-  for(let k=0;k<CARS.length-1;k++){const a=CARS[k],b=CARS[k+1],xa=X(S.x-a.off-a.v.L),xb=X(S.x-b.off);if(xa<-30||xb>W+30)continue;
-    const P=(kk,x,h)=>carPt(kk,x,railY-h*ppm,ppm,railY,X),pa=P(k,xa,1.06),pb=P(k+1,xb,1.06);
-    ctx.strokeStyle='#1c1e20';ctx.lineWidth=lw(.06);ctx.beginPath();ctx.moveTo(pa[0],pa[1]+.05*ppm);ctx.quadraticCurveTo((pa[0]+pb[0])/2,pa[1]+.16*ppm,pb[0],pb[1]+.05*ppm);ctx.stroke();
-    const ha=P(k,xa,.7),hb=P(k+1,xb,.7);ctx.strokeStyle='#5c2318';ctx.lineWidth=lw(.05);ctx.beginPath();ctx.moveTo(ha[0],ha[1]);ctx.quadraticCurveTo((ha[0]+hb[0])/2,ha[1]+.25*ppm,hb[0],hb[1]);ctx.stroke()}}
+// vasúti kapcsolat a két jármű között: csavarkapocs feszítőcsavarral, összekapcsolt fékcsövek;
+// mozdony és szerkocsi között vonórúd és tápvízcsövek
+function railCouplers(ppm,railY,X){if(ppm<3)return;const lw=v=>Math.max(1,v*ppm);ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  for(let k=0;k<CARS.length-1;k++){const a=CARS[k],b=CARS[k+1],ea=S.x-a.off-a.v.L,eb=S.x-b.off;if(X(ea)<-80||X(eb)>W+80)continue;
+    const P=(kk,x,h)=>carPt(kk,X(x),railY-h*ppm,ppm,railY,X),mid=(ea+eb)/2;
+    const hose=(kk,x0,xm,h0,hm,col)=>{const p0=P(kk,x0,h0),c=P(kk,x0+(xm-x0)*.15,hm+.02),p1=P(kk,xm,hm);ctx.strokeStyle='#0d0e0f';ctx.lineWidth=lw(.075);ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.quadraticCurveTo(c[0],c[1],p1[0],p1[1]);ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=lw(.045);ctx.stroke();
+      ctx.fillStyle='#3c4043';ctx.fillRect(p1[0]-lw(.05),p1[1]-lw(.04),lw(.1),lw(.08))};
+    if(/_t$/.test(b.key)&&a.v.steam){
+      // mozdony–szerkocsi: vonórúd
+      const d0=P(k+1,eb-.3,.98),d1=P(k,ea+.3,.98);ctx.strokeStyle='#0d0e0f';ctx.lineWidth=lw(.17);ctx.beginPath();ctx.moveTo(d0[0],d0[1]);ctx.lineTo(d1[0],d1[1]);ctx.stroke();ctx.strokeStyle='#3d4245';ctx.lineWidth=lw(.12);ctx.stroke();
+      hose(k+1,eb-.2,mid,.82,.5,'#242628');hose(k,ea+.2,mid,.82,.5,'#242628');continue}
+    // csavarkapocs: a két vonóhorog között feszítőcsavarral, lelógó kézi karral
+    const h0=P(k+1,eb-.45,1.04),h1=P(k,ea+.45,1.04),m=P(k,mid,1.0);
+    ctx.strokeStyle='#0d0e0f';ctx.lineWidth=lw(.085);ctx.beginPath();ctx.moveTo(h0[0],h0[1]);ctx.quadraticCurveTo(m[0],m[1]+lw(.03),h1[0],h1[1]);ctx.stroke();ctx.strokeStyle='#5a5f63';ctx.lineWidth=lw(.045);ctx.stroke();
+    ctx.fillStyle='#0d0e0f';ctx.fillRect(m[0]-lw(.17),m[1]-lw(.065),lw(.34),lw(.13));ctx.fillStyle='#6b7074';ctx.fillRect(m[0]-lw(.15),m[1]-lw(.045),lw(.3),lw(.09));ctx.fillStyle='rgba(255,255,255,.3)';ctx.fillRect(m[0]-lw(.15),m[1]-lw(.045),lw(.3),lw(.022));
+    ctx.strokeStyle='#1a1c1e';ctx.lineWidth=lw(.035);ctx.beginPath();ctx.moveTo(m[0],m[1]);ctx.lineTo(m[0]+lw(.06),m[1]+lw(.3));ctx.stroke();ctx.fillStyle='#1a1c1e';ctx.beginPath();ctx.arc(m[0]+lw(.06),m[1]+lw(.32),lw(.04),0,7);ctx.fill();
+    for(const[kk,x]of[[k+1,eb-.45],[k,ea+.45]]){const q=P(kk,x,1.04);ctx.fillStyle='#0d0e0f';ctx.fillRect(q[0]-lw(.08),q[1]-lw(.08),lw(.16),lw(.16));ctx.fillStyle='#2e3235';ctx.fillRect(q[0]-lw(.06),q[1]-lw(.06),lw(.12),lw(.12))}
+    // fékcsövek: a homlokfal alól lelógva középen összekapcsolva
+    hose(k+1,eb-.3,mid-.04,.9,.52,'#1e2022');hose(k,ea+.3,mid+.04,.9,.52,'#1e2022');
+    if(a.v.pax&&b.v.pax){hose(k+1,eb-.55,mid-.03,1.2,.78,'#2a2c2e');hose(k,ea+.55,mid+.03,1.2,.78,'#2a2c2e')}}
+  ctx.restore()}
 // általános utastér az ablakok mögött (felszíni kocsik)
 function drawInteriorR(k,c,px,py,sc,lit){const v=c.v,Y=m=>py+m*sc,Xs=m=>px+m*sc,wt=v.winT,wb=v.winB,hgt=wb-wt;
   const npax=CARS.filter(q=>q.v.pax).length||1,n=clamp(Math.round(S.onboard/npax*(.8+hash(k)*.4)),0,60),day=RD?RD.dl:1;
@@ -2521,7 +2542,7 @@ function buildProg(){const pr=$('prog');pr.innerHTML='<div class="track"></div>'
   R.P.forEach((p,i)=>{const d=document.createElement('div');d.className='dot';d.style.left=`calc(8px + (100% - 16px) * ${p/R.len})`;d.style.borderColor=d.style.color=LINES[R.st[i].l].c;d.id='pd'+i;d.title=R.st[i].n;pr.appendChild(d)});
   const t=document.createElement('div');t.className='trn';t.id='ptr';pr.appendChild(t);
   const a=document.createElement('div');a.className='nm';a.id='pnm';pr.appendChild(a);
-  $('ars').innerHTML=(R.rail?[0,40,60,80,100,120].filter(v=>v<=R.vmax):[0,40,60,70,80]).map(v=>`<span data-v="${v}">${v}</span>`).join('');$('lArs').textContent=R.sys;const pl=$('pax').parentNode;if(pl&&pl.firstChild&&pl.firstChild.nodeType===3)pl.firstChild.nodeValue=R.ww2?'Sérülés ':'Utas '}
+  $('ars').innerHTML=(R.rail?[0,40,60,80,100,120].filter(v=>v<=R.vmax):[0,40,60,70,80]).map(v=>`<span data-v="${v}">${v}</span>`).join('');$('lArs').textContent=R.sys;$('lArs').style.display=CARS[0].v.steam?'none':'';const pl=$('pax').parentNode;if(pl&&pl.firstChild&&pl.firstChild.nodeType===3)pl.firstChild.nodeValue=R.ww2?'Sérülés ':'Utas '}
 let hudT=0;
 function updHud(){
   const kmh=S.v*3.6;$('spd').innerHTML=`${Math.round(kmh)}<small>km/h</small>`;
@@ -2547,7 +2568,7 @@ function updHud(){
   for(let i=0;i<R.n;i++){const d=$('pd'+i);if(d)d.classList.toggle('done',!!S.served[i])}
 }
 
-const APP_VER='2026.12.19-3',SHARE_URL='https://m3metro.vercel.app';
+const APP_VER='2026.12.20-1',SHARE_URL='https://m3metro.vercel.app';
 /* ---------- QR-kód generátor (bájt mód, M szint, 1–10. verzió) ---------- */
 const QR=(()=>{
   const ECC=[-1,10,16,26,18,24,16,18,22,22,26],NB=[-1,1,1,1,2,2,4,4,4,5,5];
@@ -2810,7 +2831,7 @@ function showHelp(back){
    <div class="help"><b>1 · 2 · 3 · 4</b><span>menetfokozatok előre (gomb vagy billentyű)</span><b>0</b><span>kifutás</span><b>T1 · T2</b><span>üzemi fék</span><b>VB</b><span>vészfék – szikrázó kerekek, −40 pont</span>
    <b>↑ / ↓</b><span>kontroller fel / le</span><b>Szóköz</b><span>ajtók nyitása / zárása</span><b>H</b><span>kürt</span><b>R / nyíl ikon</b><span>irányváltó álló helyzetben; a nyíl mutatja a menetirányt (zöld: előre, sárga: hátra)</span><b>112</b><span>segélyhívás vészhelyzetben (személy a vágányon)</span><b>Esc / P</b><span>szünet menü</span></div>
    <div class="help"><b>C / Kamera</b><span>nézet: Menet → Fülke → Szerelvény → Hátra</span><b>+ / −, csippentés</b><span>nagyítás, kicsinyítés</span><b>húzás</b><span>a kép elmozgatása előre-hátra</span><b>dupla koppintás</b><span>vissza a vonathoz</span><b>egérgörgő</b><span>nagyítás</span></div>
-   <p class="full">Állj meg a megállási jelnél, nyisd ki az ajtókat, várd meg az utascserét, zárd az ajtókat, és indulj a menetrend szerinti időben. A metróban a sebességet az ARS, a felszíni vasúton az EVM felügyeli; a sárga táblán a lassújel sebessége áll tízes egységben (6 = 60 km/h).</p>
+   <p class="full">Állj meg a megállási jelnél, nyisd ki az ajtókat, várd meg az utascserét, zárd az ajtókat, és indulj a menetrend szerinti időben. A metróban a sebességet az ARS felügyeli és túllépéskor fékez; a felszíni vasúton az EVM csak jelez (fékezni neked kell), a háborús gőzmozdonyokon még nem volt vonatbefolyásoló; a sárga táblán a lassújel sebessége áll tízes egységben (6 = 60 km/h).</p>
    <p class="full">Felszíni vasút: a vonatok nehezebbek, lassabban gyorsulnak és fékeznek – kezdd el időben a fékezést. Tehervonattal a megállási jelnél a Megállás gombbal jelentkezz, majd a menetrend szerinti időben az Indulás gombbal indulj. A forgalmi szolgálattevő zöld tárcsával jelzi, ha indulhatsz. Vasúti átjáró előtt adj hangjelzést a kürttel (H) – ezért +10 pont jár. Ha egy autó behajt vagy a sínen ragad, fékezz; a kürtszóra a sofőr megállhat vagy lehajthat. Ütközés után hívd a 112-t. A bejárati jelző előtt előjelző áll; a lassújel előtt sárga háromszög figyelmeztet.</p>
    <button class="mbtn full" id="hBack">Vissza</button></div>`);
   $('hBack').onclick=back;
