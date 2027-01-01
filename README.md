@@ -63,11 +63,25 @@ npm install --no-save playwright && npx playwright install chromium   # once
 node tests/smoke.js    # expected: HIBÁK 0 (screenshots in tests/out/)
 ```
 
-It runs on every push in GitHub Actions (`.github/workflows/test.yml`).
+It runs on pull requests and on `main` in GitHub Actions (`.github/workflows/test.yml`).
 
 ## Tech
 
 Vanilla JavaScript and HTML5 canvas in a single `index.html`, Web Audio / speech synthesis for sound, PWA (manifest + service worker). The Android app is a WebView wrapper built with GitHub Actions (`android/`, `.github/workflows/apk.yml`).
+
+## GitHub Actions cost and account lock
+
+> **Warning (as of 1 January 2027):** the GitHub account is locked for a billing reason, which is being resolved. The Actions spending limit is 0 USD and usage stops when it is reached. While the lock lasts no workflow starts: no APK builds, web releases or CI tests run on GitHub. Local development, local tests, commits and pushes still work.
+
+Rules for every workflow:
+
+1. Every job has `timeout-minutes` set to 15 or 20.
+2. `concurrency` with `cancel-in-progress: true`: a new push stops the earlier run.
+3. APKs are built only for a `v*` tag or a manual run (`workflow_dispatch`), never for a commit.
+4. macOS and Windows runners only when Linux cannot do the job.
+5. The same test does not run twice on the same code.
+
+Until the lock is lifted, do not wait for a green CI: report the results of local tests. Update this notice once the lock is gone.
 
 ## Contributing
 

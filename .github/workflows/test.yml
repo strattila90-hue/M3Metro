@@ -1,15 +1,25 @@
-# Füstteszt minden feltöltésnél és pull requestnél: betölt-e a játék, felépül-e minden útvonal, elindul-e egy menet.
+# FIGYELEM – GitHub Actions költség: a fiók számlázási okból zárolt, a költségkeret 0 USD. A zárolás alatt itt semmi nem fut.
+# Szabályok: timeout-minutes legfeljebb 20; új push leállítja a régi futást; APK csak v* címkére vagy kézi indításra;
+# macOS- és Windows-gép csak ha muszáj. Részletek: README, „GitHub Actions költség”.
+# Füstteszt pull requestnél, a main ágra érkező változásnál és kézi indításra: betölt-e a játék, felépül-e minden útvonal, elindul-e egy menet.
 name: Tesztek
 
 on:
   push:
+    branches: [main]
+    paths-ignore: ['**.md', 'android/**']
   pull_request:
+    paths-ignore: ['**.md', 'android/**']
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

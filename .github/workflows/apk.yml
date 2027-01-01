@@ -1,15 +1,14 @@
+# FIGYELEM – GitHub Actions költség: a fiók számlázási okból zárolt, a költségkeret 0 USD. A zárolás alatt itt semmi nem fut.
+# Szabályok: timeout-minutes legfeljebb 20; új push leállítja a régi futást; APK csak v* címkére vagy kézi indításra;
+# macOS- és Windows-gép csak ha muszáj. Részletek: README, „GitHub Actions költség”.
 # Önálló Android-alkalmazás (APK) építése: minden fájl az APK-ban van, internet nélkül is fut.
-# Minden feltöltéskor felépíti, és kiadja ide (mindig ugyanez a link):
+# Csak kézzel (Actions › APK › Run workflow) vagy v* címkére épül, és ide adja ki (mindig ugyanez a link):
 # https://github.com/strattila90-hue/M3Metro/releases/download/apk/m3-metro.apk
 name: APK
 
 on:
   push:
-    branches: [main]
-    paths-ignore:
-      - '**.md'
-      - 'tests/**'
-      - '.github/workflows/test.yml'
+    tags: ['v*']
   workflow_dispatch:
 
 permissions:
@@ -22,6 +21,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 

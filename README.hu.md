@@ -77,7 +77,7 @@ npm install --no-save playwright && npx playwright install chromium   # egyszer
 node tests/smoke.js    # elvárt: HIBÁK 0 (képek: tests/out/)
 ```
 
-A GitHub Actions (`.github/workflows/test.yml`) minden feltöltésnél lefuttatja.
+A GitHub Actions (`.github/workflows/test.yml`) pull requestnél és a main ágon lefuttatja.
 
 ## Telepítés
 - **Android (Chrome):** menü ⋮ → *Alkalmazás telepítése* / *Hozzáadás a kezdőképernyőhöz*.
@@ -90,8 +90,22 @@ Telepítés után teljes képernyőn, fekvő módban indul, és offline is műk�
 
 Önálló alkalmazás: minden fájl az APK-ban van, első indításkor is internet nélkül fut. Letöltés után koppints a fájlra, engedélyezd az „ismeretlen forrásból” telepítést, és telepítsd. Az új verzió a régire rátelepíthető, az adatok megmaradnak (állandó aláíró kulcs: `android/app.keystore`, ne cseréld le).
 
-- Építés: `.github/workflows/apk.yml` minden main ágra kerülő feltöltéskor (GitHub Actions), a kiadás címkéje mindig `apk`.
+- Építés: `.github/workflows/apk.yml` csak kézi indításra (Actions → Run workflow) vagy `v*` címkére (GitHub Actions), a kiadás címkéje mindig `apk`.
 - Beállítások: `android/app.properties` (név, azonosító, tájolás, mely fájlok kerülnek bele – új fájlt/mappát ide is fel kell venni).
 - `android/prep.py` másolja a fájlokat, a Google-betűtípusokat helyben csomagolja, és beilleszti a `native.js`-t, ami a WebView-ból hiányzó felolvasást (`speechSynthesis`), megosztást és kilépést pótolja.
 - Az alkalmazásban nincs service worker: a fájlok eleve a telefonon vannak, frissítés = új APK.
 - **Automatikus frissítés:** induláskor (és visszatéréskor legfeljebb 6 óránként) az alkalmazás megnézi a kiadás `apk.json` fájlját; ha újabb az APK, a háttérben letölti, és felajánlja a telepítést (egy koppintás, az adatok megmaradnak). Az első alkalommal az Android engedélyt kér a telepítéshez.
+
+## GitHub Actions költség és zárolás
+
+> **Figyelem (2027. január 1-jei állapot):** a GitHub-fiók számlázási okból zárolt, a rendezése folyamatban van. Az Actions költségkerete 0 USD, a keret elérésekor a használat leáll. A zárolás alatt egyetlen workflow sem indul: nincs APK-építés, webes kiadás és CI-teszt a GitHubon. Helyben fejleszteni, tesztelni, commitolni és pusholni továbbra is lehet.
+
+Szabályok minden workflow-ra:
+
+1. Minden feladatnak van `timeout-minutes` értéke: 15 vagy 20 perc.
+2. `concurrency` + `cancel-in-progress: true`: az új push leállítja a korábbi futást.
+3. APK csak `v*` címkére vagy kézi indításra (`workflow_dispatch`) épül, commitra nem.
+4. macOS- és Windows-gép csak akkor, ha Linuxon nem megy.
+5. Ugyanaz a teszt ne fusson kétszer ugyanarra a kódra.
+
+A zárolás feloldásáig ne várj zöld CI-re: a helyi tesztek eredményét kell jelenteni. Feloldás után ezt a figyelmeztetést frissíteni kell.
